@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Community Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* ===== BASE ===== */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #200015 0%, transparent 45%),
+    linear-gradient(135deg, #050507, #0a0a12, #12000c);
+  color: #e5e7eb;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ===== NEON ===== */
+@keyframes glow {
+  0%,100% { text-shadow: 0 0 8px rgba(255,0,80,.45); }
+  50% { text-shadow: 0 0 26px rgba(255,0,120,.95); }
+}
+.neon { animation: glow 3s ease-in-out infinite; }
+
+/* ===== LOGO GLOW ===== */
+@keyframes logoGlow {
+  0%,100% { filter: drop-shadow(0 0 12px rgba(255,0,100,.4)); }
+  50% { filter: drop-shadow(0 0 32px rgba(255,0,150,.9)); }
+}
+.logo-main {
+  max-width: 140px;
+  width: 28vw;
+  margin-bottom: 1rem;
+  animation: logoGlow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ===== NAV ===== */
+nav a {
+  margin: 0 0.8rem;
+  font-weight: 700;
+  color: #d946ef;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+
+/* ===== BUTTON ===== */
+.btn {
+  display: block;
+  padding: 0.9rem 1.7rem;
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.55rem auto;
+  cursor: pointer;
+  transition: .3s ease;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,0,80,0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 55px rgba(255,0,80,0.18);
+  padding: 2.6rem;
+  margin: 2.8rem auto;
+  max-width: 560px;
+  text-align: center;
+  transition: .35s ease;
+}
+.card:hover {
+  box-shadow: 0 0 90px rgba(255,0,120,0.55);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,#22c55e,#10b981);
+  color: #020617;
+  padding: 0.75rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: .35s ease;
+  z-index: 9999;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-12px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast">クリップボードに追加されました</div>
+
+<!-- NAV -->
+<nav class="text-center py-4 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+  <a href="#home">HOME</a>
+  <a href="#scripts">Scripts</a>
+  <a href="#executors">Executors</a>
+  <a href="#bypass">Bypass</a>
+  <a href="#tools">Tools</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="card">
+  <img
+    src="https://elements-resized.envatousercontent.com/elements-cover-images/14cd16f1-583e-401b-9786-033155c0ba92?w=2038&cf_fit=scale-down&q=85&format=auto&s=17da68c524e21cd97fe101453e403baa237754c5375826fdf1cef6aebeed350c"
+    class="logo-main mx-auto"
+    alt="logo">
+
+  <h1 class="text-4xl font-black neon mb-3">SCRIPT HUB</h1>
+
+  <p class="text-gray-300 text-sm mb-4">
+    見るだけOK。聞くだけOK。<br>
+    Script・Executor 情報をまとめたダーク系コミュニティ。
+  </p>
+
+  <a class="btn bg-gradient-to-r from-green-500 to-emerald-600"
+     href="https://line.me/ti/g2/ctACQKVIXgkV5Hp0U5qESr3dGxIo-cuqx95cuQ"
+     target="_blank">
+    LINE オープンチャット
+  </a>
+
+  <a class="btn bg-gradient-to-r from-indigo-600 to-pink-600"
+     href="https://discord.gg/y3phEYyy"
+     target="_blank">
+    Discord サーバー
+  </a>
+</section>
+
+<!-- SCRIPTS -->
+<section id="scripts" class="card">
+  <h2 class="text-2xl font-bold text-red-400 mb-4 neon">Scripts</h2>
+
+  <button class="btn bg-purple-700 hover:shadow-[0_0_40px_rgba(168,85,247,.8)]"
+    onclick="copyText(`loadstring(game:HttpGet('https://raw.githubusercontent.com/nertholkerln-ux/mm2/refs/heads/main/v3.lua'))()`)">
+    AutoFarm
+  </button>
+
+  <button class="btn bg-blue-700 hover:shadow-[0_0_40px_rgba(59,130,246,.8)]"
+    onclick="copyText(`loadstring(game:HttpGet('https://pastebin.com/raw/gTJKC43M'))()`)">
+    AimBot / ESP
+  </button>
+
+  <button class="btn bg-green-700 hover:shadow-[0_0_40px_rgba(34,197,94,.8)]"
+    onclick="copyText(`loadstring(game:HttpGet('https://pastebin.com/raw/recbtWPS'))()`)">
+    Utility
+  </button>
+</section>
+
+<!-- EXECUTORS -->
+<section id="executors" class="card">
+  <h2 class="text-2xl font-bold text-red-400 mb-4 neon">Executors</h2>
+
+  <div class="btn bg-indigo-700" onclick="toggleDelta()">Delta (iOS / Android)</div>
+
+  <div id="deltaSelect" class="hidden mt-3 space-y-2">
+    <div class="btn bg-black border border-indigo-500"
+         onclick="openLink('https://deltaexploits.gg/delta-executor-ios')">iOS</div>
+    <div class="btn bg-black border border-indigo-500"
+         onclick="openLink('https://deltaexploits.gg/delta-executor-android')">Android</div>
+  </div>
+
+  <div class="mt-5 text-red-500 font-bold">Krnl（運営停止）</div>
+  <p class="text-xs text-gray-400 mt-1">
+    krnlはただいまkeyが取れないのでLinkを提供することはできません
+  </p>
+</section>
+
+<!-- BYPASS -->
+<section id="bypass" class="card">
+  <h2 class="text-2xl font-bold text-red-500 mb-4 neon">Bypass</h2>
+
+  <a class="btn bg-gradient-to-r from-red-700 via-purple-800 to-black
+     shadow-[0_0_30px_rgba(255,0,100,.6)]
+     hover:shadow-[0_0_60px_rgba(255,0,150,.95)]"
+     href="https://izen.lol"
+     target="_blank">
+    ⚠️ ZEN / IZEN Bypass Site
+  </a>
+
+  <p class="text-xs text-gray-400 mt-3">
+    ※ 仕様変更・広告表示あり。自己判断で利用してください。
+  </p>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="card">
+  <h2 class="text-2xl font-bold text-red-400 mb-4 neon">External Tools</h2>
+
+  <a class="btn bg-gray-800 hover:shadow-[0_0_30px_rgba(255,255,255,.4)]"
+     href="https://techybuff.com/esign/" target="_blank">E-sign</a>
+
+  <a class="btn bg-gray-800 hover:shadow-[0_0_30px_rgba(255,255,255,.4)]"
+     href="https://khoindvn.io.vn/" target="_blank">k-esign</a>
+
+  <a class="btn bg-gray-800 hover:shadow-[0_0_30px_rgba(255,255,255,.4)]"
+     href="https://www.mediafire.com/file/i4p17hpjm8q81jc/Delta-2.701.ipa/file"
+     target="_blank">Delta IPA</a>
+</section>
+
+<!-- JS -->
+<script>
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById("toast");
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  });
+}
+function toggleDelta() {
+  document.getElementById("deltaSelect").classList.toggle("hidden");
+}
+function openLink(url) {
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
